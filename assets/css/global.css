@@ -436,6 +436,16 @@ div.lazy {
     padding-top: 0.45rem;
 }
 
+.news-item-icon {
+    color: var(--color-primary);
+    flex: 0 0 1rem;
+    font-size: 0.8rem;
+    line-height: inherit;
+    margin-right: 0.5rem;
+    padding-top: 0.2rem;
+    text-align: center;
+}
+
 .publication-self-author {
     color: var(--color-primary);
     font-weight: 700;

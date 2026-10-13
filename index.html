@@ -13,7 +13,7 @@ navbar_title: Home
 
         <section class="phd-opportunity my-3" aria-labelledby="phd-opportunity-title">
             <h2 id="phd-opportunity-title">Looking for Roles in AI Alignment</h2>
-            <p class="mb-0">I am primarily interested in <u>research scientist and research engineer roles in technical AI safety</u>, particularly mechanistic interpretability, representation geometry, model steering and control, and empirical alignment. I am also exploring technical safety fellowships and PhD opportunities in mechanistic interpretability and AI safety, with a current goal of applying to US PhD programs for Fall 2027.</p>
+            <p class="mb-0">I am primarily interested in <u>research scientist and research engineer roles in technical AI safety</u>, particularly mechanistic interpretability, representation geometry, model steering and control, and empirical alignment. I am also exploring technical safety fellowships and PhD opportunities in mechanistic interpretability and AI safety.</p>
         </section>
 
         {% include widgets/debug_repo_name.html %}
@@ -33,6 +33,9 @@ navbar_title: Home
 
         {% if site.data.display.homepage.show_selected_publications %}
             {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
+            {% assign ordered_pubs = pubs | where_exp: "item", "item.homepage_order != nil" | sort: "homepage_order" %}
+            {% assign remaining_pubs = pubs | where_exp: "item", "item.homepage_order == nil" %}
+            {% assign pubs = ordered_pubs | concat: remaining_pubs %}
             {% 
                 include widgets/publication_card.html 
                 publications=pubs

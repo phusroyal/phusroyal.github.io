@@ -11,25 +11,11 @@ Interactive template:
 
 
 Inspirations:
-- https://onethousandwu.com/
-    - nice showcase
-    - nice paper tags, pages
-
-- https://yqxie99.github.io/publications
-    - num citation
-
-- https://shiwonkim.github.io/research
-    - blog and pub in the same page
-
 - when blogs become a big thing:
     - https://harrisbio.substack.com/ : substack
 
 Todos:
 - copiable bibtex
-- arxiv / github icon for each paper
-- q12
-    - add repo3
-- update https://github.com/phusroyal/Phu-BlueDot_1st_puzzle readme
 
 Designs:
 - add stable anchors to every table and figure, then turn each in-text Table N and Figure N reference into a fragment link so normal browser back navigation returns readers to their prior position.

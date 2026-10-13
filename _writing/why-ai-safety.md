@@ -40,7 +40,7 @@ I am also drawn to this research because it offers fast feedback loops: I can fo
 
 ## Target Roles {#target-roles}
 
-I am primarily interested in **research scientist and research engineer roles in technical AI safety**, particularly mechanistic interpretability, representation geometry, model steering and control, and empirical alignment. I am also exploring technical safety fellowships and **PhD opportunities in mechanistic interpretability and AI safety**, with a current goal of applying to US PhD programs for Fall 2027.
+I am primarily interested in **research scientist and research engineer roles in technical AI safety**, particularly mechanistic interpretability, representation geometry, model steering and control, and empirical alignment. I am also exploring technical safety fellowships and **PhD opportunities in mechanistic interpretability and AI safety**.
 
 ## Experience {#experience}
 

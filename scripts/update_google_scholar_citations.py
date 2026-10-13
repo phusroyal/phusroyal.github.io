@@ -144,7 +144,7 @@ def matching_result(page: str, title: str) -> str:
         if similarity >= 0.9:
             return result
 
-    if re.search(r"unusual traffic|not a robot", page, flags=re.IGNORECASE):
+    if re.search(r"unusual traffic|not a robot", html.unescape(page), flags=re.IGNORECASE):
         raise RuntimeError("Google Scholar blocked the automated request")
     raise RuntimeError("no matching Google Scholar result found")
 
