@@ -1,8 +1,7 @@
 ---
 title: "MURANO: Design, Run, and Reproduce Mechanistic Interpretability Experiments as Composable Pipelines"
 date: 2026-08-31 00:01:00 +0200
-selected: true
-homepage_order: 2
+selected: false
 pub: "Conference on Empirical Methods in Natural Language Processing (EMNLP), System Demonstrations"
 pub_date: "2026"
 tag: "EMNLP"
