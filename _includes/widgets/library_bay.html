@@ -1,0 +1,15 @@
+<div class="{% if include.side %}library-bay library-bay-{{ include.side }}{% else %}library-ornament-cell{% endif %}">
+    {% if include.side %}
+    <canvas data-library-bay="{{ include.object }}" data-variation="{{ include.variation }}" aria-hidden="true"></canvas>
+    {% else %}
+    <canvas data-library-ornament="{{ include.object }}" aria-hidden="true"></canvas>
+    {% endif %}
+    {% case include.object %}
+    {% when 'lamp' %}
+    <button class="library-ornament-control" type="button" data-ornament-control="lamp" aria-label="Desk lamp" aria-pressed="false" title="Toggle the desk lamp" hidden></button>
+    {% when 'globe' %}
+    <button class="library-ornament-control" type="button" data-ornament-control="globe" aria-label="Rotate the globe" title="Drag or press the arrow keys to rotate" hidden></button>
+    {% when 'music-box' %}
+    <button class="library-ornament-control" type="button" data-ornament-control="music-box" aria-label="Play Silent Night" title="Play Silent Night" hidden></button>
+    {% endcase %}
+</div>

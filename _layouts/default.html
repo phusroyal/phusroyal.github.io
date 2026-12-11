@@ -1,44 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <!-- Template: https://github.com/luost26/academic-homepage -->
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="color-scheme" content="light dark">
+    <meta name="color-scheme" content="dark">
     <title>{{ page.title }} - {{ site.data.profile.navbar_name }}</title>
     <link rel="icon" type="image/x-icon" href="{{ '/assets/images/etc/phuarab.ico' | relative_url }}">
-    <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    {% if page.publication_bookcase %}
+    <link rel="modulepreload" href="{{ '/assets/js/publication-ornaments.js' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/publication-bookcase.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    {% elsif page.writing_landscape %}
+    <link rel="preload" as="image" href="{{ '/assets/images/writing/gatehouse.webp' | relative_url }}">
+    {% assign sky_modules = 'writing-gatehouse,writing-knight,writing-clouds' | split: ',' %}
+    {% for name in sky_modules %}
+    <link rel="modulepreload" href="{{ '/assets/js/' | append: name | append: '.js' | relative_url }}">
+    {% endfor %}
+    <script type="module" src="{{ '/assets/js/writing-wall.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    {% else %}
+    <link rel="modulepreload" href="{{ '/assets/js/street-renderer.js' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/ascii-street.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    {% endif %}
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css" integrity="sha512-P5MgMn1jBN01asBgU0z60Qk4QxiXo86+wlFahKrsQf37c9cro517WzVSPPV1tDKzhku2iJ2FVgL67wG03SGnNA==" crossorigin="anonymous" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.1/css/academicons.min.css" integrity="sha512-b1ASx0WHgVFL5ZQhTgiPWX+68KjS38Jk87jg7pe+qC7q9YkEtFq0z7xCglv7qGIs/68d3mAp+StfC8WKC5SSAg==" crossorigin="anonymous" />
+    <link rel="stylesheet" href="{{ '/assets/lib/bootstrap/bootstrap.min.css' | relative_url }}">
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous"></noscript>
+    {% if content contains 'ai ai-' %}
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.1/css/academicons.min.css" integrity="sha512-b1ASx0WHgVFL5ZQhTgiPWX+68KjS38Jk87jg7pe+qC7q9YkEtFq0z7xCglv7qGIs/68d3mAp+StfC8WKC5SSAg==" crossorigin="anonymous" />
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.1/css/academicons.min.css" integrity="sha512-b1ASx0WHgVFL5ZQhTgiPWX+68KjS38Jk87jg7pe+qC7q9YkEtFq0z7xCglv7qGIs/68d3mAp+StfC8WKC5SSAg==" crossorigin="anonymous" /></noscript>
+    {% endif %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Raleway:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Raleway:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Raleway:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet"></noscript>
+    {% assign page_text = content | strip_html %}
+    {% if page_text contains '$' %}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    {% endif %}
     <link rel="stylesheet" href="{{ '/assets/css/theme.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <link rel="stylesheet" href="{{ '/assets/css/global.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <link rel="stylesheet" href="{{ '/assets/css/ascii.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    {% if page.publication_bookcase %}
+    <link rel="stylesheet" href="{{ '/assets/css/publication-bookcase.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    {% elsif page.writing_landscape %}
+    <link rel="stylesheet" href="{{ '/assets/css/writing-landscape.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+        <link rel="stylesheet" href="{{ '/assets/css/writing-type.css' | relative_url }}">
+    {% endif %}
 </head>
-<body class="bg-light" {{ page.body_attr }}>
+<body class="street-page{% if page.publication_bookcase %} library-page{% elsif page.writing_landscape %} writing-landscape{% endif %}" {{ page.body_attr }}>
+    {% unless page.publication_bookcase or page.writing_landscape %}
+    <div class="street-world" data-street data-origin="{{ page.street_origin | default: 0 }}" aria-hidden="true">
+        <canvas class="street-canvas"></canvas>
+    </div>
+    {% endunless %}
     {% include navbar.html %}
     <div class="{% if page.container_class %}{{ page.container_class }}{% else %}container-lg{% endif %}">
         {{content}}
     </div>
-    {% include footer.html %}
-
-    <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.min.js" integrity="sha512-XKa9Hemdy1Ui3KSGgJdgMyYlUg1gM+QhL6cnlyTe2qzMCYm4nAZ1PsVerQzTTXzonUR+dmswHqgJPuwCq1MaAg==" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/github-buttons/2.14.2/buttons.min.js" integrity="sha512-OYwZx04hKFeFNYrWxIyo3atgGpb+cxU0ENWBZs72X7T9U+NoHPM1ftUn/Mfw7dRDXrqWA6M1wBg6z6fGE32aeA==" crossorigin="anonymous"></script>
-    <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
-    <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+    {% unless page.writing_landscape %}{% include footer.html %}{% endunless %}
+    {% if content contains 'data-toggle=' or content contains 'data-ride=' or content contains 'grid-sizer' %}
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    {% if content contains 'data-toggle=' or content contains 'data-ride=' %}
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.min.js" integrity="sha512-XKa9Hemdy1Ui3KSGgJdgMyYlUg1gM+QhL6cnlyTe2qzMCYm4nAZ1PsVerQzTTXzonUR+dmswHqgJPuwCq1MaAg==" crossorigin="anonymous"></script>
+    {% endif %}
+    {% if content contains 'grid-sizer' %}
+    <script defer src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
+    <script defer src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+    {% endif %}
+    {% endif %}
+    {% if content contains 'github-button' %}
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/github-buttons/2.14.2/buttons.min.js" integrity="sha512-OYwZx04hKFeFNYrWxIyo3atgGpb+cxU0ENWBZs72X7T9U+NoHPM1ftUn/Mfw7dRDXrqWA6M1wBg6z6fGE32aeA==" crossorigin="anonymous"></script>
+    {% endif %}
+    {% if page_text contains '$' %}
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
+            if (typeof renderMathInElement !== "function") return;
             renderMathInElement(document.body, {
               delimiters: [
                   {left: '$$', right: '$$', display: true},
@@ -48,10 +90,13 @@
             });
         });
     </script>
-    <script src="{{ '/assets/js/common.js' | relative_url }}"></script>
-    <script src="{{ '/assets/js/bubble_visual_hash.js' | relative_url }}"></script>
+    {% endif %}
+    <script defer src="{{ '/assets/js/common.js' | relative_url }}"></script>
+    {% if content contains 'data-bubble-visual-hash' %}
+    <script defer src="{{ '/assets/js/bubble_visual_hash.js' | relative_url }}"></script>
+    {% endif %}
     <div class="d-none" aria-hidden="true">
-        <script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=-1YW98BxwveWUbr3NgZmg1CjKpNbh2LVKoFPzPTJxGw&cl=ffffff&w=a"></script>
+        <script async type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=-1YW98BxwveWUbr3NgZmg1CjKpNbh2LVKoFPzPTJxGw&cl=ffffff&w=a"></script>
     </div>
 </body>
 </html>

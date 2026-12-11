@@ -1,30 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="color-scheme" content="light dark">
+    <meta name="color-scheme" content="dark">
     <title>{{ page.title }} - {{ site.data.profile.navbar_name }}</title>
     <link rel="icon" type="image/x-icon" href="{{ '/assets/images/etc/phuarab.ico' | relative_url }}">
-    <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    {% assign article_text = content | strip_html %}
+    {% if article_text contains '$' or article_text contains '\(' or article_text contains '\[' or content contains 'math/tex' %}
+    {% assign has_math = true %}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+    {% endif %}
     <link rel="stylesheet" href="{{ '/assets/css/theme.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <link rel="stylesheet" href="{{ '/assets/css/beyond.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <link rel="stylesheet" href="{{ '/assets/css/ascii.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    {% if page.navbar_title == 'Writing' %}<link rel="stylesheet" href="{{ '/assets/css/writing-type.css' | relative_url }}">{% endif %}
     {% if page.bluedot_figures %}<link rel="stylesheet" href="{{ '/assets/css/bluedot-q12.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
     {% if page.bluedot_q3_figures %}<link rel="stylesheet" href="{{ '/assets/css/bluedot-q3.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
 </head>
-<body class="beyond-page">
+<body class="beyond-page{% if page.navbar_title == 'Writing' %} writing-article{% endif %}">
     <header class="beyond-nav">
         <div class="beyond-nav-inner">
-            <a class="beyond-brand" href="{{ '/' | relative_url }}">{{ site.data.profile.navbar_name }}</a>
+            <a class="beyond-brand" href="{{ '/' | relative_url }}">{% include rice_plate.html %}{{ site.data.profile.navbar_name }}</a>
             <nav aria-label="Primary navigation">
                 {% for item in site.data.navigation.pages %}
-                <a class="{% if item.name == page.navbar_title %}is-active{% endif %}" href="{{ item.url | relative_url }}">{{ item.name }}</a>
+                <a class="{% if item.name == page.navbar_title %}is-active{% endif %}" href="{{ item.url | relative_url }}"{% if item.name == page.navbar_title %} aria-current="page"{% endif %}>{{ item.name }}</a>
                 {% endfor %}
-                {% include theme_toggle.html %}
             </nav>
         </div>
     </header>
@@ -121,8 +126,10 @@
         </section>
     </main>
 
+    {% if has_math %}
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+    {% endif %}
     <script defer src="{{ '/assets/js/beyond-demo.js' | relative_url }}"></script>
     {% if page.bluedot_figures %}<script defer src="{{ '/assets/js/bluedot-q12.js' | relative_url }}"></script>{% endif %}
     {% if page.bluedot_q3_figures %}<script defer src="{{ '/assets/js/bluedot-q3.js' | relative_url }}"></script>{% endif %}

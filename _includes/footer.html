@@ -1,16 +1,51 @@
-<footer class="footer small-footer">
+{% if page.publication_bookcase %}
+<footer class="footer small-footer library-footer">
+    <div class="street-footer-note">
+        <h2>What is this?</h2>
+        <p>My publications sit on the shelves of an antique bookcase drawn in 3D ASCII, inspired by <a href="https://x.com/Ansenjeo">Ansenjeo</a>. Some objects on the shelves are interactive.</p>
+    </div>
+</footer>
+{% else %}
+<footer class="footer small-footer{% if page.navbar_title == 'Home' %} street-footer-on-road{% endif %}">
     <div class="{% if page.container_class %}{{ page.container_class }}{% else %}container-lg{% endif %}">
         <div class="small-footer-row">
-            <div class="small-footer-updated">
+            {% if page.navbar_title == 'Home' %}
+            {% capture street_inspiration %}Inspired by <a href="https://x.com/Ansenjeo">Ansenjeo</a>, this is a Vietnamese street drawn in 3D ASCII.<br>I call it <strong>Residual Street</strong>. <span aria-hidden="true">(๑•̀ㅂ•́)و✧</span>{% endcapture %}
+            <div class="street-footer-note">
+                <div class="street-footer-explainer">
+                    <h2>What is this?</h2>
+                    <p>{{ street_inspiration }}</p>
+                </div>
+                <details class="street-footer-disclosure">
+                    <summary>What is this?</summary>
+                    <p>{{ street_inspiration }}</p>
+                </details>
+            </div>
+            <div class="street-footer-meta">
+            {% endif %}
+            <div class="small-footer-updated"{% if page.navbar_title == 'Home' %} data-concrete-lettering{% endif %}>
+                {% if page.navbar_title == 'Home' %}
+                <span class="street-concrete-copy">Last updated: <time datetime="{{ 'now' | date: '%Y-%m' }}">{{ "now" | date: "%b %Y" }}</time></span>
+                {% else %}
                 <div class="text-muted">
                     <i>Last updated: {{ "now" | date: "%b %Y" }}</i>
                 </div>
+                {% endif %}
             </div>
-            <div class="small-footer-credit">
-                <div class="text-muted">
+            <div class="small-footer-credit"{% if page.navbar_title == 'Home' %} data-concrete-lettering{% endif %}>
+                <div class="text-muted{% if page.navbar_title == 'Home' %} street-concrete-copy{% endif %}">
+                    {% if page.writing_landscape %}
+                    3D ASCII art inspired by <a href="https://www.instagram.com/p/DgnWPfMDWFP?img_index=1">outrunyouth</a>
+                    {% else %}
                     {{ site.data.display.footer_text }}
+                    {% endif %}
                 </div>
             </div>
+            {% if page.navbar_title == 'Home' %}</div>{% endif %}
         </div>
     </div>
 </footer>
+{% endif %}
+{% if page.navbar_title == 'Home' %}
+<script type="module" src="{{ '/assets/js/street-concrete.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% endif %}

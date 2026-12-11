@@ -2,42 +2,36 @@
 layout: default
 title: Writing
 navbar_title: Writing
+container_class: street-container
+writing_landscape: true
 permalink: /writing/
 ---
 
-<section class="writing-index">
-    <div class="writing-index-heading">
-        <p class="writing-kicker">Notes and experiments</p>
-        <h1>Writing</h1>
-        <p>A place for my research notes, puzzle solutions, and ideas I am still working through.</p>
-    </div>
-    <div class="writing-list">
-        {% assign external_writing_items = site.pages | where: 'writing_article', true %}
-        {% for item in external_writing_items %}
-        {% unless item.listed == false %}
-        <article class="writing-card">
-            <p>{{ item.date | date: "%B %-d, %Y" }} &middot; {{ item.listing_kind | default: item.kind }}</p>
-            <h2><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h2>
-            <p>{{ item.description }}</p>
-            {% if item.lesswrong_url %}
-            <a class="writing-external-link" href="{{ item.lesswrong_url | escape }}" target="_blank" rel="noopener noreferrer">Read on LessWrong <img class="writing-external-icon" src="{{ '/assets/images/icons/lesswrong.ico' | relative_url }}" alt="" width="16" height="16"></a>
-            {% endif %}
-        </article>
-        {% endunless %}
-        {% endfor %}
-
-        {% assign writing_items = site.writing | sort: 'date' | reverse %}
-        {% for item in writing_items %}
-        {% unless item.listed == false %}
-        <article class="writing-card">
-            <p>{{ item.date | date: "%B %-d, %Y" }} &middot; {{ item.listing_kind | default: item.kind }}</p>
-            <h2><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h2>
-            <p>{{ item.description }}</p>
-            {% if item.lesswrong_url %}
-            <a class="writing-external-link" href="{{ item.lesswrong_url | escape }}" target="_blank" rel="noopener noreferrer">Read on LessWrong <img class="writing-external-icon" src="{{ '/assets/images/icons/lesswrong.ico' | relative_url }}" alt="" width="16" height="16"></a>
-            {% endif %}
-        </article>
-        {% endunless %}
-        {% endfor %}
-    </div>
-</section>
+<main class="writing-stage" data-gatehouse-src="{{ '/assets/images/writing/gatehouse.webp' | relative_url }}">
+    <div class="writing-distance" aria-hidden="true"></div>
+    <div class="writing-gallery" aria-hidden="true"></div>
+    <section class="writing-stone" aria-labelledby="writing-title">
+        <header class="writing-stone-heading">
+            <h1 id="writing-title">Writing</h1>
+            <p>Research notes, puzzle solutions, and ideas in progress.</p>
+        </header>
+        <div class="writing-entries">
+            {% assign external_items = site.pages | where: 'writing_article', true %}
+            {% assign collection_items = site.writing | sort: 'date' | reverse %}
+            {% assign writing_items = external_items | concat: collection_items %}
+            {% for item in writing_items %}
+            {% unless item.listed == false %}
+            <article class="writing-inscription">
+                <p class="writing-inscription-meta"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%B %-d, %Y" }}</time> &middot; {{ item.listing_kind | default: item.kind }}</p>
+                <h2><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h2>
+                <p>{{ item.description }}</p>
+                {% if item.lesswrong_url %}
+                <a class="writing-external-link" href="{{ item.lesswrong_url | escape }}" target="_blank" rel="noopener noreferrer">Read on LessWrong <img class="writing-external-icon" src="{{ '/assets/images/icons/lesswrong.ico' | relative_url }}" alt="" width="16" height="16"></a>
+                {% endif %}
+            </article>
+            {% endunless %}
+            {% endfor %}
+            {% include footer.html %}
+        </div>
+    </section>
+</main>

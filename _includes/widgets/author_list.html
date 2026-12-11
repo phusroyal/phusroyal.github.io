@@ -31,18 +31,20 @@
         {%- assign display_name = name | append: mark -%}
     {%- endif -%}
     
-    {%- if info['url'] -%}
-        <a class="publication-author" target="_blank" href="{{ info['url'] }}">{{ display_name }}</a>{%- if forloop.index < authors.size -%}, {% endif -%}
-    {%- else -%}
-        <span class="publication-author">
-            {{ display_name }}{%- if forloop.index < authors.size -%}, {% endif -%}
-        </span>
-    {%- endif -%}
+    <span class="publication-author-entry">
+        {%- if info['url'] -%}
+        <a class="publication-author" target="_blank" href="{{ info['url'] }}">{{ display_name }}</a>
+        {%- else -%}
+        <span class="publication-author">{{ display_name }}</span>
+        {%- endif -%}
+        {%- unless forloop.last -%},{%- endunless -%}
+    </span>
+    {%- unless forloop.last -%}{{ ' ' }}{%- endunless -%}
 
 {%- endfor -%}
 
 {%- if has_eq_contrib or has_corresponding %}
-<span class="publication-author-notes">(
+{{ ' ' }}<span class="publication-author-notes">(
     {%- if has_eq_contrib -%}
         * <i> equal contribution</i>
     {%- endif -%}

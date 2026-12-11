@@ -4,6 +4,8 @@ date:           2021-05-1 00:01:00 +0800
 selected:       false
 pub:            "International Workshop on Semantic Evaluation (SemEval)"
 tag:            "SemEval"
+short_venue:    "SemEval21"
+spine_question: "Does sequence tagging or question answering work better for finding toxic spans?"
 # pub_pre:        "Submitted to "
 # pub_post:       'Under review.'
 # pub_last:       ' <span class="badge badge-pill badge-publication badge-success">Spotlight</span>'

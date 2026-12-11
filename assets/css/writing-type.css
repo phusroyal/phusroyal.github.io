@@ -1,0 +1,31 @@
+@font-face {
+    font-family: "Alegreya";
+    src: url("../fonts/alegreya/alegreya-latin-wght-normal.woff2") format("woff2");
+    font-weight: 400 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Alegreya";
+    src: url("../fonts/alegreya/alegreya-latin-wght-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 400 900;
+    font-display: swap;
+}
+
+.writing-stone,
+.writing-article .beyond-hero,
+.writing-article .beyond-article {
+    font-family: "Alegreya", Georgia, serif;
+}
+
+.writing-article .beyond-hero h1,
+.writing-article .beyond-article :is(h2, h3, h4) {
+    font-family: inherit;
+    font-weight: 600;
+    text-wrap: balance;
+}
+
+:where(.writing-article) .beyond-article :is(p, li) {
+    font-size: clamp(1.125rem, 1.4vw, 1.1875rem);
+    line-height: 1.6;
+}

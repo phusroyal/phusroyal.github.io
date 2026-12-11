@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-sm navbar-light fixed-top mb-5 shadow-sm">
     <div class="{% if page.container_class %}{{ page.container_class }}{% else %}container-lg{% endif %}">
-        <a class="navbar-brand"><strong>{{site.data.profile.navbar_name}}</strong></a>
-        <button class="navbar-toggler" style="font-size: 1em; padding: 0.5em;" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+        <a class="navbar-brand" href="{{ '/' | relative_url }}">{% include rice_plate.html %}<strong>{{site.data.profile.navbar_name}}</strong></a>
+        <button class="navbar-toggler" style="font-size: 1em; padding: 0.5em;" type="button" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
             <i class="fas fa-map"></i> Menu
         </button>
 
@@ -9,13 +9,16 @@
             <ul class="navbar-nav ml-auto">
                 {% for item in site.data.navigation.pages %}
                 <li class="nav-item {% if item.name == page.navbar_title %}active{% endif %}">
-                    <a class="nav-link" href="{{ item.url | relative_url }}">{{ item.name }}</a>
+                    <a class="nav-link" href="{{ item.url | relative_url }}"{% if item.name == page.navbar_title %} aria-current="page"{% endif %}>{{ item.name }}</a>
                 </li>
                 {% endfor %}
-                <li class="nav-item theme-toggle-item">
-                    {% include theme_toggle.html %}
-                </li>
             </ul>
         </div>
+        {% if page.url == '/' or page.publication_bookcase %}
+        <button type="button" class="art-eye" data-art-eye aria-label="Full ASCII art" aria-pressed="false"
+            title="{% if page.publication_bookcase %}Reveal the bookcase and play the music box{% else %}Reveal full ASCII art{% endif %}" hidden>
+            <canvas width="32" height="32" aria-hidden="true"></canvas>
+        </button>
+        {% endif %}
     </div>
 </nav>

@@ -4,6 +4,8 @@ date:           2024-05-12 00:01:00 +0800
 selected:       false
 pub:            "Findings of North American Chapter of the Association for Computational Linguistics (NAACL)"
 tag:            "NAACL"
+short_venue:    "NAACL24 Findings"
+spine_question: "Can adapting a multilingual model to Vietnamese improve its performance across five different tasks?"
 # pub_pre:        "Submitted to "
 # pub_post:       'Under review.'
 # pub_last:       ' <span class="badge badge-pill badge-publication badge-success">Spotlight</span>'

@@ -1,0 +1,8 @@
+{% for link in include.links %}
+    {% capture label %}{% unless include.plain %}[{% endunless %}{{ link[0] }}{% unless include.plain %}]{% endunless %}{% endcapture %}
+    {% if link[1].url %}
+    <a target="{{ link[1]['target'] }}" href="{{ link[1]['url'] }}">{{ label }}</a>
+    {% else %}
+    <a target="_blank" href="{{ link[1] }}">{{ label }}</a>
+    {% endif %}
+{% endfor %}

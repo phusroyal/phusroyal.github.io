@@ -4,6 +4,8 @@ date:           2023-05-12 00:01:00 +0800
 selected:       true
 pub:            "European Chapter of the Association for Computational Linguistics (EACL)"
 tag:            "EACL"
+short_venue:    "EACL23"
+spine_question: "Can a model pinpoint the exact parts of a Vietnamese comment that are hateful or offensive?"
 # pub_pre:        "Submitted to "
 # pub_post:       'Under review.'
 # pub_last:       ' <span class="badge badge-pill badge-publication badge-success">Spotlight</span>'

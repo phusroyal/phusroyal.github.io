@@ -5,6 +5,8 @@ selected: false
 pub: "Conference on Empirical Methods in Natural Language Processing (EMNLP), System Demonstrations"
 pub_date: "2026"
 tag: "EMNLP"
+short_venue: "EMNLP26 Demo"
+spine_question: "Can one pipeline reproduce an interpretability experiment and let you swap out its methods?"
 title_url: "https://ukplab.github.io/murano/"
 cover: assets/images/covers/murano.png
 abstract: >-

@@ -9,8 +9,8 @@
                 <strong>{{ card.label }}</strong>
                 <small>{{ card.description }}</small>
                 <div class="fega-publication-card-views">
-                    <img src="{{ card.sphere | relative_url }}" alt="">
-                    <img src="{{ card.projection | relative_url }}" alt="">
+                    <img loading="lazy" decoding="async" src="{{ card.sphere | relative_url }}" alt="">
+                    <img loading="lazy" decoding="async" src="{{ card.projection | relative_url }}" alt="">
                 </div>
                 <footer>
                     <span>Ray <b>{{ card.ray }}</b></span>

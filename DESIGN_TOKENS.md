@@ -30,6 +30,12 @@ Use this palette for every site surface. Keep color choices semantic: reference 
 | Light cognac | `#C99062` | Links and actions |
 | Brass highlight | `#E0AF7C` | Hover and active states |
 
+## ASCII Street
+
+The ASCII street uses night walnut as its base with the shared cream, brass, sand, and walnut pigments. Roofs use clay `#A86650`, moss `#899174`, and zinc blue `#778A98` alongside the shared neutral colors. Brass highlights the lamps, windows, road markings, and woven baskets.
+
+The reading surfaces use neutral black `#121212` and charcoal `#202020`, near-white `#FAFAFA` for text, and pale ivory `#F6EAD3` for links and controls. Citation badges use near-white text on charcoal.
+
 ## Interactive Extension
 
 Use these only inside interactive publication and Writing demos: dark panel `#302823`, bright cognac `#A06B43`, brass `#B49357`, clay `#A86650`, moss `#70785E`, and oat `#C6A98D`. In dark mode, use the corresponding theme variables: night walnut `#181311`, cognac `#C99062`, brass `#D2B36E`, clay `#C97A60`, moss `#899174`, and oat `#D8BCA3`.

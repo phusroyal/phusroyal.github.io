@@ -1,10 +1,16 @@
 <div class="card border-0 shadow-sm bg-white">
-    <div class="card-body p-5 home-card-body">
+    <div class="card-body home-card-body">
         <div class="text-profile-bio" {% if site.data.profile.short_bio_text_justify %}style="text-align: justify;"{% endif %}>
             {{ site.data.profile.short_bio }}
         </div>
 
-        <p class="mb-0">Besides, I am also a <span class="words"></span><span class="letter-changer"></span></p>
-        <p class="bio-contact-note">Feel free to email me about my research, potential collaborations, or related discussions.</p>
+        <p>Besides, I am also a <span class="words"></span><span class="letter-changer"></span></p>
+
+        <section class="street-note" aria-labelledby="phd-opportunity-title">
+            <h3 class="street-note-title" id="phd-opportunity-title">Looking for Roles in AI Alignment</h3>
+            <p>I am primarily interested in <strong>research scientist and research engineer roles in technical AI safety</strong>, particularly mechanistic interpretability, representation geometry, model steering and control, and empirical alignment. I am also exploring technical safety fellowships and PhD opportunities in mechanistic interpretability and AI safety.</p>
+        </section>
+
+        {% include widgets/profile_contact.html %}
     </div>
 </div>

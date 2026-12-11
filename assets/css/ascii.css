@@ -1,0 +1,709 @@
+:root {
+    --street-mono: "Cascadia Mono", "IBM Plex Mono", Consolas, monospace;
+    --street-night: #181311;
+    --street-ink: #2d2722;
+    --street-cream: #fff9ef;
+    --street-brass: #e0af7c;
+    --street-sand: #d8ccbc;
+    --street-walnut: #5a4032;
+    --street-cognac: #7a5237;
+    --street-taupe: #74695d;
+    --street-leaf: #899174;
+    --street-clay: #a86650;
+    --street-zinc: #778a98;
+    --street-reading-bg: #121212;
+    --street-reading-panel: #202020;
+    --street-paint: #fafafa;
+    --street-paint-accent: #f6ead3;
+    --street-paint-secondary: #d7d7d7;
+    --street-paint-rule: #505050;
+    --street-default-road-width: min(calc(100vw - clamp(24px, 9.5vw, 112px)), 1000px);
+}
+
+.street-page {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    overflow-x: clip;
+    --color-bg: var(--street-reading-bg);
+    --color-surface: var(--street-reading-panel);
+    --color-text: var(--street-paint);
+    --color-muted: var(--street-paint-secondary);
+    --color-primary: var(--street-paint-accent);
+    --color-primary-hover: var(--street-paint);
+    --color-border: var(--street-paint-rule);
+    --color-nav-active: var(--street-paint-accent);
+    --color-header-text: var(--street-paint);
+    --color-header-footer: var(--street-reading-bg);
+    background: var(--street-reading-bg);
+}
+
+.beyond-page {
+    --beyond-paper: var(--street-reading-bg);
+    --beyond-ink: var(--street-paint);
+    --beyond-muted: var(--street-paint-secondary);
+    --beyond-line: var(--street-paint-rule);
+    --beyond-accent: var(--street-paint-accent);
+    --beyond-strong: var(--street-paint);
+    --beyond-nav-background: var(--street-reading-bg);
+}
+
+.street-world {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    background: var(--street-reading-bg);
+    pointer-events: none;
+}
+
+.street-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0.34;
+}
+
+.street-world::after {
+    position: absolute;
+    inset: 0;
+    left: 50%;
+    right: auto;
+    width: var(--street-road-width, var(--street-default-road-width));
+    background: linear-gradient(90deg, transparent, var(--street-reading-bg) 16% 84%, transparent);
+    opacity: 0.31;
+    content: "";
+    translate: -50% 0;
+}
+
+.street-container {
+    width: min(calc(100% - clamp(2.5rem, 11.8vw, 9rem)), 55rem);
+    margin-inline: auto;
+}
+
+.navbar {
+    min-height: 4.25rem;
+    border-bottom: 1px solid var(--street-paint-rule);
+}
+
+.street-page .navbar,
+.street-page .footer {
+    background-color: var(--street-reading-bg);
+}
+
+.navbar .street-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: min(100% - 4rem, 85rem);
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link,
+.beyond-nav .beyond-brand,
+.beyond-kicker {
+    font-family: var(--street-mono);
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link {
+    font-size: 0.9rem;
+}
+
+.art-eye {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin-inline-start: 0.65rem;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.art-eye[hidden] { display: none; }
+.art-eye canvas { width: 32px; height: 32px; }
+.art-eye:focus-visible { outline: 2px solid var(--street-brass); outline-offset: 2px; }
+.art-revealed .street-canvas { opacity: 1; }
+.art-revealed .street-world::after { opacity: 0; }
+
+/* Reveal one composited scene. Text and artwork share the same stationary coordinates. */
+html.art-wipe::view-transition { pointer-events: none; }
+html.art-wipe::view-transition-group(root),
+html.art-wipe::view-transition-old(root),
+html.art-wipe::view-transition-new(root) {
+    animation: none;
+}
+html.art-wipe::view-transition-old(root),
+html.art-wipe::view-transition-new(root) {
+    mix-blend-mode: normal;
+}
+html.art-wipe:has(body.art-revealed)::view-transition-new(root),
+html.art-wipe:not(:has(body.art-revealed))::view-transition-old(root) {
+    animation: art-eye-reveal 640ms cubic-bezier(0.35, 0.06, 0.22, 1) both;
+    z-index: 1;
+}
+html.art-wipe:not(:has(body.art-revealed))::view-transition-old(root) {
+    animation-direction: reverse;
+}
+@keyframes art-eye-reveal {
+    from { clip-path: circle(0 at var(--eye-x) var(--eye-y)); }
+    to { clip-path: circle(var(--eye-radius) at var(--eye-x) var(--eye-y)); }
+}
+
+@media (max-width: 575.98px) {
+    .navbar:has(.art-eye) .navbar-toggler { margin-inline-start: auto; }
+    .navbar:has(.art-eye) .navbar-collapse { order: 1; }
+}
+
+.navbar .navbar-brand,
+.beyond-nav .beyond-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.ascii-brand-mark {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    color: color-mix(in srgb, var(--street-sand) 76%, var(--street-taupe));
+}
+
+.ascii-rice-plate {
+    display: grid;
+    font: 700 4.25px/2.95px var(--street-mono);
+}
+
+.ascii-rice-plate > span {
+    white-space: pre;
+}
+
+.brand-rice { color: var(--street-cream); }
+.brand-rice-shadow { color: var(--street-sand); }
+.brand-pork { color: color-mix(in srgb, var(--street-brass) 70%, var(--street-clay)); }
+.brand-pork-edge { color: var(--street-clay); }
+.brand-pickle { color: var(--street-brass); }
+.brand-cucumber { color: color-mix(in srgb, var(--street-leaf) 60%, var(--street-cream)); }
+.brand-herbs { color: var(--street-leaf); }
+
+.beyond-hero {
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--beyond-line) 42%, transparent) 1px, transparent 1.4px);
+    background-size: 19px 19px;
+}
+
+.beyond-kicker::before {
+    content: "// ";
+}
+
+.navbar .nav-link::before,
+.navbar .nav-link::after {
+    color: var(--street-paint-accent);
+    visibility: hidden;
+}
+
+.navbar .nav-link::before { content: "[ "; }
+.navbar .nav-link::after { content: " ]"; }
+.navbar .nav-link:hover::before,
+.navbar .nav-link:hover::after,
+.navbar .nav-link[aria-current]::before,
+.navbar .nav-link[aria-current]::after {
+    visibility: visible;
+}
+
+.street-home {
+    margin-block: clamp(2.2rem, 6.5vh, 5rem) 0;
+    --color-text: var(--street-paint);
+    --color-muted: var(--street-paint-secondary);
+    --color-primary: var(--street-paint-accent);
+    --color-primary-hover: var(--street-paint);
+    --color-surface: transparent;
+    --color-border: var(--street-paint-rule);
+    --color-news-divider: var(--color-border);
+    --street-content-gutter: clamp(0.8rem, 3.2vw, 2rem);
+    color: var(--street-paint);
+}
+
+.street-surface {
+    display: flow-root;
+    background: linear-gradient(90deg, transparent,
+        color-mix(in srgb, var(--street-reading-bg) 95%, transparent) 4% 96%, transparent);
+}
+
+.street-hero {
+    position: relative;
+    border-block: 2px solid var(--color-border);
+    color: var(--street-paint);
+}
+
+.street-position,
+.street-contact,
+.street-note-title {
+    font-family: var(--street-mono);
+}
+
+.street-intro {
+    padding: clamp(1.35rem, 5vw, 3.2rem) clamp(1.15rem, 4vw, 2.65rem);
+}
+
+.street-identity {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.85rem, 3vw, 1.65rem);
+}
+
+.street-portrait {
+    flex: none;
+    display: block;
+    padding: 4px;
+    border: 1px solid var(--color-border);
+}
+
+.street-portrait img {
+    display: block;
+    width: clamp(64px, 8vw, 92px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.street-intro h1 {
+    margin: 0 0 0.55rem;
+    color: var(--street-paint);
+    font-size: clamp(2rem, 4.85vw, 4.17rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.052em;
+    word-spacing: 0.04em;
+}
+
+.street-intro h1 a {
+    color: inherit;
+}
+
+.street-position {
+    margin: 0;
+    color: var(--street-paint-accent);
+    font-size: clamp(0.68rem, 1.14vw, 0.82rem);
+}
+
+.street-profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.38rem;
+    margin-top: 0.58rem;
+}
+
+.street-profile-links a {
+    display: inline-grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    color: var(--street-paint-accent);
+    font-size: 0.94rem;
+    text-decoration: none;
+}
+
+.street-profile-links a:hover,
+.street-profile-links a:focus-visible {
+    border-color: var(--street-paint-accent);
+    color: var(--street-paint);
+}
+
+.street-route {
+    display: flow-root;
+}
+
+.street-stop {
+    position: relative;
+    scroll-margin-top: 6rem;
+}
+
+.street-crossing {
+    --stripe-width: clamp(8px, 1.18vw, 15px);
+    --stripe-gap: clamp(7px, 1vw, 15px);
+    --crossing-paint: color-mix(in srgb, var(--street-sand) 34%, transparent);
+    position: relative;
+    left: 50%;
+    width: var(--street-road-width, var(--street-default-road-width));
+    height: clamp(1.65rem, 4vw, 3.65rem);
+    margin: clamp(2.6rem, 7vh, 5.2rem) 0;
+    border-inline: 8px solid transparent;
+    background: repeating-linear-gradient(90deg, var(--crossing-paint) 0 var(--stripe-width),
+        transparent var(--stripe-width) calc(var(--stripe-width) + var(--stripe-gap))) padding-box;
+    mask-image: repeating-linear-gradient(0deg, #000 0 2px, #0009 2px 3px, #000 3px 6px);
+    translate: -50% 0;
+}
+
+.street-page:has(.street-world[data-ready]) .street-crossing {
+    background: none;
+}
+
+.archive-title,
+.writing-index .writing-index-heading {
+    border: 1px solid var(--street-paint-rule);
+    background: var(--street-reading-bg);
+    color: var(--street-paint);
+}
+
+.street-stop-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.85rem;
+    min-height: 3.4rem;
+    margin: 0;
+    padding: 0.58rem var(--street-content-gutter);
+    border-top: 2px solid var(--color-border);
+    border-bottom: 1px dashed var(--color-border);
+    color: var(--street-paint);
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    font-weight: 600;
+}
+
+.street-finale {
+    --finale-road-width: var(--street-road-width, var(--street-default-road-width));
+    height: clamp(10.5rem, calc(var(--finale-road-width) * 0.375), 20rem);
+    margin: 0;
+}
+
+.street-page .street-footer-on-road {
+    --color-muted: #c4bfb3;
+    display: grid;
+    align-items: center;
+    height: var(--street-sidewalk-height, clamp(2.15rem, 8vw, 5.65rem));
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.street-footer-on-road .street-container {
+    --footer-road-width: var(--street-road-width, var(--street-default-road-width));
+    width: min(calc(var(--footer-road-width) - 1.5rem), 58rem);
+}
+
+.street-footer-on-road .small-footer-row {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 0.65rem;
+}
+
+.street-footer-note {
+    min-width: 0;
+    color: #ded8ce;
+    font: 0.78rem/1.35 "Lato", sans-serif;
+    text-align: left;
+}
+
+.street-footer-note h2,
+.street-footer-disclosure summary {
+    margin: 0 0 0.22rem;
+    color: var(--street-paint);
+    font: 700 0.74rem/1.2 var(--street-mono);
+}
+
+.street-footer-note p {
+    max-width: 58ch;
+    margin: 0;
+}
+
+.street-footer-on-road .street-footer-note a {
+    color: var(--street-paint-accent);
+}
+
+.street-footer-disclosure {
+    display: none;
+    position: relative;
+}
+
+.street-footer-disclosure summary {
+    margin: 0;
+    padding-block: 0.36rem;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.street-footer-disclosure p {
+    position: absolute;
+    z-index: 1;
+    bottom: calc(100% + 0.35rem);
+    left: 0;
+    width: min(16rem, calc(100vw - 3rem));
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--street-paint-rule);
+    border-radius: 0.2rem;
+    background: var(--street-reading-panel);
+}
+
+.street-footer-meta {
+    display: flex;
+    flex-shrink: 0;
+    align-items: flex-end;
+    gap: 0.13rem 1.2rem;
+    font-family: "Arial Black", "Lato", sans-serif;
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: 0.055em;
+    text-align: right;
+    text-transform: uppercase;
+    text-shadow: 0 1px 1px #121212;
+}
+
+.street-footer-on-road .small-footer-updated {
+    color: var(--color-muted);
+    white-space: nowrap;
+}
+
+.street-footer-on-road .small-footer-credit {
+    text-align: inherit;
+    white-space: nowrap;
+}
+
+[data-concrete-lettering] {
+    position: relative;
+}
+
+.street-concrete-copy {
+    display: block;
+}
+
+.street-concrete-canvas {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    pointer-events: none;
+}
+
+[data-concrete-rendered] .street-concrete-copy,
+[data-concrete-rendered] .street-concrete-copy a {
+    color: transparent !important;
+    text-shadow: none;
+}
+
+[data-concrete-rendered] .street-concrete-copy a {
+    text-decoration-color: #9c978a;
+}
+
+[data-concrete-rendered]:has(a:is(:hover, :focus-visible)) .street-concrete-copy {
+    color: var(--color-muted) !important;
+}
+
+[data-concrete-rendered]:has(a:is(:hover, :focus-visible)) .street-concrete-copy a {
+    color: var(--street-paint) !important;
+}
+
+[data-concrete-rendered]:has(a:is(:hover, :focus-visible)) .street-concrete-canvas {
+    visibility: hidden;
+}
+
+@media (max-width: 1100px) {
+    .street-footer-meta {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 700px) {
+    .street-footer-explainer {
+        display: none;
+    }
+
+    .street-footer-disclosure {
+        display: block;
+    }
+
+    .street-footer-meta {
+        font-size: clamp(0.62rem, 2.77vw, 0.72rem);
+    }
+}
+
+.street-footer-on-road a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.street-footer-on-road a:hover,
+.street-footer-on-road a:focus-visible {
+    color: var(--street-paint);
+}
+
+.street-home .home-card-body {
+    padding: 1.45rem var(--street-content-gutter) 0.8rem !important;
+    font-size: 1.04rem;
+    line-height: 1.68;
+}
+
+.street-note {
+    margin: 1.2rem 0;
+    padding: 1rem clamp(0.85rem, 2.4vw, 1.3rem);
+    border-block: 1px solid var(--street-paint-rule);
+    border-left: 2px solid var(--street-paint-accent);
+    background: var(--street-reading-panel);
+    color: var(--street-paint);
+}
+
+.street-note-title {
+    margin: 0 0 0.53rem;
+    color: var(--street-paint-accent);
+    font-size: 0.88rem;
+    line-height: 1.45;
+    letter-spacing: 0.035em;
+}
+
+.street-note > p:last-child {
+    margin-bottom: 0;
+}
+
+.street-note a {
+    color: var(--street-paint-accent);
+    text-underline-offset: 0.21em;
+}
+
+.street-note p a {
+    text-decoration: underline;
+}
+
+.street-note a:hover,
+.street-note a:focus-visible {
+    color: var(--street-paint);
+}
+
+.street-home .text-profile-bio p > a,
+.street-home .news-item a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.street-page .citation-badge {
+    border: 1px solid #6d6d6d;
+    background: var(--street-reading-panel);
+    color: var(--street-paint);
+}
+
+.street-page .citation-badge:hover,
+.street-page .citation-badge:focus-visible {
+    border-color: var(--street-paint-accent);
+    background: var(--street-paint-accent);
+    color: var(--street-reading-bg);
+}
+
+.street-contact {
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--color-border);
+    color: var(--street-paint-secondary);
+    font-size: 0.76rem;
+}
+
+.street-home .card,
+.street-home .bg-white {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.street-home .card,
+.street-home .rounded-sm {
+    border-radius: 0 !important;
+}
+
+.street-home .experience-item-logo {
+    background: var(--street-sand);
+}
+
+.writing-index .writing-card {
+    border: 1px solid var(--color-border) !important;
+    border-radius: 0 !important;
+}
+
+#news > .bg-white {
+    padding-top: 0.5rem;
+}
+
+.street-page .writing-index {
+    margin-top: 2.6rem;
+}
+
+.archive-title {
+    padding: 0.7rem 1rem;
+}
+
+.archive-title::before {
+    margin-right: 0.65rem;
+    color: var(--street-paint-accent);
+    content: "/ ";
+    font: 0.85em var(--street-mono);
+}
+
+.street-page .writing-index .writing-index-heading {
+    padding: 1.4rem;
+}
+
+.writing-index .archive-title {
+    padding: 0;
+    border: 0;
+}
+
+.writing-index .writing-kicker,
+.beyond-toc > h2 {
+    font-family: var(--street-mono);
+}
+
+.street-page .writing-index-heading > p {
+    color: var(--street-paint-secondary);
+}
+
+@media (max-width: 820px) {
+    .street-intro h1 {
+        font-size: clamp(1.9rem, 6.2vw, 3.5rem);
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar .street-container {
+        width: calc(100% - 2rem);
+    }
+
+    .navbar .nav-link {
+        font-size: 0.79rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .street-home {
+        margin-top: 1.45rem;
+    }
+
+    .street-home .news-item {
+        flex-wrap: wrap;
+    }
+
+    .beyond-nav .ascii-brand-mark {
+        display: none;
+    }
+}
+@font-face {
+    font-family: "Be Vietnam Pro";
+    src: url("../fonts/be-vietnam-pro/be-vietnam-pro-latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Be Vietnam Pro";
+    src: url("../fonts/be-vietnam-pro/be-vietnam-pro-latin-600-normal.woff2") format("woff2");
+    font-weight: 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Be Vietnam Pro";
+    src: url("../fonts/be-vietnam-pro/be-vietnam-pro-latin-700-normal.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+
+.street-home, .street-home .street-position {
+    font-family: "Be Vietnam Pro", sans-serif;
+}
+
