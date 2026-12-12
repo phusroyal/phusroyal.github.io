@@ -216,7 +216,8 @@ html.art-wipe:not(:has(body.art-revealed))::view-transition-old(root) {
 }
 
 .street-home {
-    margin-block: clamp(2.2rem, 6.5vh, 5rem) 0;
+    --street-section-gap: clamp(1rem, 2.5vh, 1.65rem);
+    margin-block: var(--street-section-gap) 0;
     --color-text: var(--street-paint);
     --color-muted: var(--street-paint-secondary);
     --color-primary: var(--street-paint-accent);
@@ -247,7 +248,7 @@ html.art-wipe:not(:has(body.art-revealed))::view-transition-old(root) {
 }
 
 .street-intro {
-    padding: clamp(1.35rem, 5vw, 3.2rem) clamp(1.15rem, 4vw, 2.65rem);
+    padding: clamp(1rem, 2.5vw, 1.5rem) clamp(1.15rem, 4vw, 2.65rem);
 }
 
 .street-identity {
@@ -332,7 +333,7 @@ html.art-wipe:not(:has(body.art-revealed))::view-transition-old(root) {
     left: 50%;
     width: var(--street-road-width, var(--street-default-road-width));
     height: clamp(1.65rem, 4vw, 3.65rem);
-    margin: clamp(2.6rem, 7vh, 5.2rem) 0;
+    margin: var(--street-section-gap) 0;
     border-inline: 8px solid transparent;
     background: repeating-linear-gradient(90deg, var(--crossing-paint) 0 var(--stripe-width),
         transparent var(--stripe-width) calc(var(--stripe-width) + var(--stripe-gap))) padding-box;
@@ -532,7 +533,7 @@ html.art-wipe:not(:has(body.art-revealed))::view-transition-old(root) {
 }
 
 .street-home .home-card-body {
-    padding: 1.45rem var(--street-content-gutter) 0.8rem !important;
+    padding: 1rem var(--street-content-gutter) 0.65rem !important;
     font-size: 1.04rem;
     line-height: 1.68;
 }
@@ -672,10 +673,6 @@ html.art-wipe:not(:has(body.art-revealed))::view-transition-old(root) {
 }
 
 @media (max-width: 480px) {
-    .street-home {
-        margin-top: 1.45rem;
-    }
-
     .street-home .news-item {
         flex-wrap: wrap;
     }
