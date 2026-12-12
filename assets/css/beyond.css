@@ -97,10 +97,6 @@ html {
     gap: 1.25rem;
 }
 
-html[data-theme="dark"] .beyond-nav .theme-toggle-icon-sun {
-    display: block;
-}
-
 .beyond-nav nav a {
     color: var(--beyond-muted);
     font-size: 0.92rem;

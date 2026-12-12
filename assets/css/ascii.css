@@ -38,7 +38,7 @@
     background: var(--street-reading-bg);
 }
 
-.beyond-page {
+html[data-theme="dark"] .beyond-page {
     --beyond-paper: var(--street-reading-bg);
     --beyond-ink: var(--street-paint);
     --beyond-muted: var(--street-paint-secondary);

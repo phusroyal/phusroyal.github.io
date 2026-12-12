@@ -3,7 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% if page.navbar_title == 'Writing' %}
+    <meta name="color-scheme" content="light dark">
+    <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+    <link rel="stylesheet" href="{{ '/assets/css/reading-theme.css' | relative_url }}">
+    {% else %}
     <meta name="color-scheme" content="dark">
+    {% endif %}
     <title>{{ page.title }} - {{ site.data.profile.navbar_name }}</title>
     <link rel="icon" type="image/x-icon" href="{{ '/assets/images/etc/phuarab.ico' | relative_url }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,6 +36,7 @@
                 {% for item in site.data.navigation.pages %}
                 <a class="{% if item.name == page.navbar_title %}is-active{% endif %}" href="{{ item.url | relative_url }}"{% if item.name == page.navbar_title %} aria-current="page"{% endif %}>{{ item.name }}</a>
                 {% endfor %}
+                {% if page.navbar_title == 'Writing' %}{% include theme_toggle.html %}{% endif %}
             </nav>
         </div>
     </header>

@@ -1,0 +1,83 @@
+.beyond-nav .theme-toggle {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    color: var(--beyond-ink);
+    cursor: pointer;
+    display: inline-flex;
+    height: 1.9rem;
+    justify-content: center;
+    margin-left: 0.1rem;
+    padding: 0;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    width: 1.9rem;
+}
+
+.beyond-nav .theme-toggle:hover,
+.beyond-nav .theme-toggle:focus {
+    color: var(--beyond-accent);
+    outline: 0;
+    transform: translateY(-1px);
+}
+
+.beyond-nav .theme-toggle:focus-visible {
+    outline: 2px solid var(--beyond-line);
+    outline-offset: 2px;
+}
+
+.beyond-nav .theme-toggle-icon {
+    height: 1rem;
+    width: 1rem;
+}
+
+.beyond-nav .theme-toggle-icon-sun,
+html[data-theme="dark"] .beyond-nav .theme-toggle-icon-moon {
+    display: none;
+}
+
+html[data-theme="dark"] .beyond-nav .theme-toggle-icon-sun {
+    display: block;
+}
+
+.beyond-nav .theme-toggle-text {
+    clip: rect(0, 0, 0, 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+html[data-theme="dark"]::view-transition-old(root) {
+    animation: theme-circle-shrink 0.42s cubic-bezier(0.65, 0, 0.35, 1) both;
+    z-index: 2;
+}
+
+html[data-theme="dark"]::view-transition-new(root) {
+    z-index: 1;
+}
+
+html[data-theme="light"]::view-transition-old(root) {
+    z-index: 1;
+}
+
+html[data-theme="light"]::view-transition-new(root) {
+    animation: theme-circle-grow 0.42s cubic-bezier(0.65, 0, 0.35, 1) both;
+    z-index: 2;
+}
+
+@keyframes theme-circle-grow {
+    from { clip-path: circle(0 at var(--theme-transition-x, 50%) var(--theme-transition-y, 50%)); }
+    to { clip-path: circle(var(--theme-transition-radius, 150vmax) at var(--theme-transition-x, 50%) var(--theme-transition-y, 50%)); }
+}
+
+@keyframes theme-circle-shrink {
+    from { clip-path: circle(var(--theme-transition-radius, 150vmax) at var(--theme-transition-x, 50%) var(--theme-transition-y, 50%)); }
+    to { clip-path: circle(0 at var(--theme-transition-x, 50%) var(--theme-transition-y, 50%)); }
+}
