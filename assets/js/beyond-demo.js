@@ -11,6 +11,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    document.querySelectorAll(".writing-article .beyond-article > .footnotes").forEach(initializeSidenotes);
+
     document.querySelectorAll("[data-demo-root]").forEach(function (demoRoot) {
         initializePhysicsDemo(demoRoot);
         initializeTangentDemo(demoRoot);
@@ -63,6 +65,80 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+
+function initializeSidenotes(footnotes) {
+    var article = footnotes.parentElement;
+    var wide = window.matchMedia("(min-width: 1080px)");
+    var notes = [];
+
+    // Keep Kramdown's IDs and backlinks. Without JS the original endnotes still work.
+    // Insert from the end so notes sharing a paragraph stay in reading order.
+    Array.from(footnotes.querySelectorAll(":scope > ol > li")).reverse().forEach(function (item) {
+        var backlink = item.querySelector(".reversefootnote");
+        var marker = backlink && document.getElementById(backlink.hash.slice(1));
+        var link = marker && marker.querySelector("a.footnote");
+        var block = link && link.closest("p, li");
+        if (!block) {
+            return;
+        }
+
+        var note = document.createElement("aside");
+        note.className = "sidenote";
+        note.id = item.id;
+        note.dataset.number = link.textContent;
+        note.setAttribute("aria-label", "Footnote " + link.textContent);
+        note.append(...item.childNodes);
+        item.remove();
+        if (block.matches("li")) {
+            block.append(note);
+        } else {
+            block.after(note);
+        }
+        link.setAttribute("aria-controls", note.id);
+        link.setAttribute("aria-label", "Footnote " + link.textContent);
+        link.addEventListener("click", function (event) {
+            if (!wide.matches && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+                event.preventDefault();
+                link.setAttribute("aria-expanded", String(note.classList.toggle("is-open")));
+            }
+        });
+        ["mouseenter", "mouseleave", "focus", "blur"].forEach(function (type) {
+            link.addEventListener(type, function () {
+                note.classList.toggle("is-highlighted", link.matches(":hover, :focus"));
+            });
+        });
+        notes.unshift({link: link, note: note});
+    });
+
+    if (!notes.length) {
+        return;
+    }
+    if (!footnotes.querySelector("li")) {
+        footnotes.remove();
+    }
+    article.parentElement.classList.add("has-sidenotes");
+
+    function positionNotes() {
+        var origin = article.getBoundingClientRect().top;
+        var nextTop = 0;
+        notes.forEach(function (entry) {
+            if (wide.matches) {
+                entry.link.removeAttribute("aria-expanded");
+                var top = Math.max(nextTop, entry.link.getBoundingClientRect().top - origin);
+                entry.note.style.top = top + "px";
+                nextTop = top + entry.note.offsetHeight + 16;
+            } else {
+                entry.link.setAttribute("aria-expanded", String(entry.note.classList.contains("is-open")));
+            }
+        });
+    }
+
+    var observer = new ResizeObserver(positionNotes);
+    observer.observe(article);
+    notes.forEach(function (entry) { observer.observe(entry.note); });
+    wide.addEventListener("change", positionNotes);
+    positionNotes();
+}
 
 function readDemoColors() {
     var styles = window.getComputedStyle(document.documentElement);

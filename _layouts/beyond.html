@@ -127,7 +127,7 @@
                 <a href="#example-citations">Example Citations</a>
                 {% endif %}
             </aside>
-            <article class="beyond-article">
+            <article class="beyond-article{% if page.compact %} beyond-article--compact{% endif %}">
                 {{ content }}
             </article>
         </section>

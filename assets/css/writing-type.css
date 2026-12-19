@@ -29,3 +29,110 @@
     font-size: clamp(1.125rem, 1.4vw, 1.1875rem);
     line-height: 1.6;
 }
+
+.beyond-article--compact > :is(p, ol, blockquote),
+.beyond-article--compact > ol > li,
+.beyond-article--compact > blockquote > p {
+    line-height: 1.43;
+    margin-block: 0.5em;
+}
+
+.beyond-article--compact > p {
+    text-indent: 1.5em;
+}
+
+.beyond-article--compact > ol {
+    font-size: clamp(1.125rem, 1.4vw, 1.1875rem);
+    padding-inline-start: 4em;
+}
+
+.beyond-article--compact > ol > li {
+    margin-block: 0.3em;
+    padding-inline-start: 0.25em;
+}
+
+.beyond-article--compact > blockquote {
+    border-left: 2px solid var(--beyond-line);
+    margin-inline: 0;
+    padding-inline-start: 1em;
+}
+
+.beyond-article--compact > h2 {
+    margin-block: 2rem 0.8rem;
+    padding-bottom: 0.5rem;
+}
+
+.beyond-article--compact .katex-display {
+    margin-block: 0.7rem;
+}
+
+.beyond-article sup[id^="fnref"],
+.beyond-article .sidenote {
+    scroll-margin-top: 8rem;
+}
+
+.beyond-article .footnote,
+.beyond-article .reversefootnote,
+.sidenote::before {
+    color: var(--beyond-accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.beyond-article .footnote {
+    padding: 0.25em;
+}
+
+.beyond-article .footnote:is(:hover, :focus, [aria-expanded="true"]) {
+    text-decoration: underline;
+}
+
+.sidenote {
+    border-left: 1px solid var(--beyond-line);
+    color: var(--beyond-muted);
+    margin: 1rem 0;
+    padding-left: 0.9rem;
+}
+
+.sidenote::before {
+    content: attr(data-number);
+    float: left;
+    margin-right: 0.45em;
+}
+
+.beyond-article .sidenote p {
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.sidenote:is(:target, :hover, :focus-within, .is-highlighted) {
+    border-color: var(--beyond-accent);
+    color: var(--beyond-ink);
+}
+
+@media screen and (max-width: 1079.98px) {
+    .sidenote:not(.is-open, :target) {
+        display: none;
+    }
+}
+
+@media screen and (min-width: 1080px) {
+    .beyond-content.has-sidenotes {
+        --note-width: clamp(13rem, 18vw, 15rem);
+        column-gap: 2rem;
+        grid-template-columns: 185px minmax(0, 1fr) var(--note-width);
+        max-width: 1312px;
+    }
+
+    .has-sidenotes .beyond-article {
+        position: relative;
+    }
+
+    .sidenote {
+        left: calc(100% + 2rem);
+        margin: 0;
+        position: absolute;
+        width: var(--note-width);
+    }
+}

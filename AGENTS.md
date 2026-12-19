@@ -29,3 +29,8 @@ There is no automated test suite or coverage threshold. Require a successful Jek
 Recent commits use short, lowercase action descriptions such as `update theme, citations` and `add fega`. Follow that style and keep commits focused.
 
 PRs should describe the change, list affected pages and validation performed, and link related issues when applicable. Include screenshots for visual changes. Pushes to `main` trigger the build and deployment workflow in `.github/workflows/jekyll.yml`.
+
+
+## Workflow
+
+- Read `lessons.md` before starting repository work and apply its relevant corrections during implementation, analysis and writing. Revisit the relevant entries before verification and reporting. Log new reusable failure patterns in that same file; detailed scientific and runtime rules stay in their owning documents.
