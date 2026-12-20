@@ -59,7 +59,7 @@ Formally, it is quite obvious that the blocks of any residual network that prese
 
 For $M$ to be a group, every element must have an inverse in $M$. Neither softmax attention nor nonlinear activations guarantee that the residual map $L(x) = x + F_\theta(x)$ is invertible. ReLU itself, for example, maps all negative inputs to zero and is not differentiable at zero. The residual map can still be invertible. One sufficient condition is that $F_\theta$ have a Lipschitz constant[^lipschitz] $K < 1$, as in [Invertible Residual Networks (Behrmann et al., 2019)](https://proceedings.mlr.press/v97/behrmann19a.html).
 
-> **Proof.** Suppose $\lVert F_\theta(x)-F_\theta(y) \rVert \leq K\lVert x-y \rVert$ for all $x,y \in X$. Consider the distance between the two outputs of the residual block.
+> **Proof of injectivity.** Suppose $\lVert F_\theta(x)-F_\theta(y) \rVert \leq K\lVert x-y \rVert$ for all $x,y \in X$. Consider the distance between the two outputs of the residual block.
 >
 > $$
 > \begin{aligned}
@@ -70,9 +70,7 @@ For $M$ to be a group, every element must have an inverse in $M$. Neither softma
 > \end{aligned}
 > $$
 >
-> Since $K < 1$, this distance is positive whenever $x \neq y$. Two distinct inputs therefore cannot map to the same output, so $L$ is injective.
->
-> For surjectivity, fix any $y \in X$ and rewrite $L(x)=y$ as $x = y - F_\theta(x)$. The map $x \mapsto y - F_\theta(x)$ has the same Lipschitz bound $K$, so it is a contraction. Since $X$ is complete, the Banach fixed-point theorem gives us a unique solution. Thus $L$ is invertible. If $F_\theta$ is also continuously differentiable, $L$ is a $C^1$ diffeomorphism.[^diffeomorphism] $\square$
+> Since $K < 1$, this distance is positive whenever $x \neq y$. Two distinct inputs therefore cannot map to the same output, so $L$ is injective. $\square$
 
 Even if every block is invertible, its inverse may still lie outside $M$. For example, take $L(x) = x + 1$ on $\mathbb{R}$. Repeatedly applying $L$ gives us $\langle L \rangle = \lbrace x \mapsto x+n \mid n \in \mathbb{N}_0 \rbrace$, which does not contain $L^{-1}(x) = x - 1$.
 
@@ -89,5 +87,3 @@ In general, $M$ is also noncommutative. The order of the blocks matters, so we c
 [^anti]: We read $u$ before $v$, so $T_u$ acts first and goes on the right in $T_v \circ T_u$. The *anti-* refers to this reversal of order.
 
 [^lipschitz]: $K$ bounds how much a function can amplify distances, i.e. $\lVert F(x)-F(y) \rVert \leq K \lVert x-y \rVert$.
-
-[^diffeomorphism]: A $C^1$ *diffeomorphism* is a bijection for which both the map and its inverse are continuously differentiable.
